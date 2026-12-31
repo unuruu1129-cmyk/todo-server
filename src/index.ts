@@ -40,7 +40,7 @@ app.patch("/tasks/:id", async (c) => {
     return c.json({ error: "completed must be a boolen." }, 400);
   }
 
-  const taskId = await c.req.param("id");
+  const taskId = c.req.param("id");
 
   const foundTask = tasks.find((task) => task.id === taskId);
 
