@@ -4,7 +4,7 @@ const app = new Hono();
 
 type Task = {
   id: string;
-  name: string;
+  title: string;
   completed: boolean;
 };
 
@@ -17,15 +17,15 @@ app.get("/", (c) => {
 app.get("/tasks", (c) => c.json({ tasks }, 200));
 
 app.post("/tasks", async (c) => {
-  const { name } = await c.req.json<Pick<Task, "name">>();
+  const { title } = await c.req.json<Pick<Task, "title">>();
 
-  if (typeof name !== "string" || !name.trim()) {
-    return c.json({ error: "Name is required" }, 400);
+  if (typeof title !== "string" || !title.trim()) {
+    return c.json({ error: "title is required" }, 400);
   }
 
   const newTask: Task = {
     id: crypto.randomUUID(),
-    name,
+    title,
     completed: false,
   };
 
